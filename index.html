@@ -1,94 +1,653 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover our products, services and support options.">
-  <title>Your Brand | Welcome</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary SEO Meta Tags -->
+  <title>McAfee Support | Software Setup, Installation &amp; Security Guidance</title>
+  <meta name="description" content="Get step-by-step guidance for software installation, device setup, system performance optimization, and safer downloads from our technical support desk." />
+  <meta name="keywords" content="software setup support, device installation help, system performance optimization, technical support desk, software activation guidance" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://[YOUR_DOMAIN]/" />
+
+  <!-- Open Graph / Social Sharing Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="McAfee Support | Software Setup &amp; Installation Guidance" />
+  <meta property="og:description" content="Step-by-step technical assistance for smooth software setup, installation, and device performance." />
+  <meta property="og:url" content="https://[YOUR_DOMAIN]/" />
+
+  <!-- JSON-LD Structured Data (SEO Schema) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "TechShield Desk",
+    "url": "https://[YOUR_DOMAIN]/",
+    "description": "Independent technical assistance for software setup, installation guidance, and device performance optimization.",
+    "areaServed": "Worldwide",
+    "serviceType": [
+      "Software Installation Guidance",
+      "System Performance Help",
+      "Setup Assistance"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #b91c1c;
+      --primary-dark: #881313;
+      --primary-tint: #fdf2f2;
+      --border-soft: #f3d4d4;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --bg-page: #f8fafc;
+      --white: #ffffff;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 32px auto 64px;
+      padding: 0 20px;
+    }
+
+    /* Hero 2-Column Split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Form Card */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #eef2f6;
+    }
+
+    .form-badge {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.3rem;
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.25);
+    }
+
+    .form-card h2 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+
+    .privacy-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin: 12px 0 16px;
+      line-height: 1.45;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    /* Post-Submit & Chat Prompt Box */
+    .chat-prompt-box {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .chat-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-size: 0.88rem;
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 8px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .status-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.94rem;
+    }
+
+    .status-banner .chat-cta-inline {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 7px 14px;
+      background: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    /* Right Info Panel */
+    .info-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #eef2f6;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%);
+      color: var(--white);
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-kicker {
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .hero-banner h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .hero-banner p {
+      font-size: 0.96rem;
+      opacity: 0.92;
+      max-width: 420px;
+    }
+
+    .shield-graphic {
+      flex-shrink: 0;
+      width: 96px;
+      height: 110px;
+      border: 4px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px 12px 50px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .steps-box {
+      padding: 28px 32px;
+    }
+
+    .steps-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .steps-list {
+      list-style: none;
+    }
+
+    .steps-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 10px;
+      color: #4b5563;
+      font-size: 0.94rem;
+    }
+
+    .steps-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    /* 2x2 Feature Grid */
+    .features-section {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--primary-tint);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+    }
+
+    .feature-icon {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid #e5e7eb;
+      background: var(--white);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Floating Chat Button */
+    .floating-chat-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      padding: 13px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 100;
+      text-decoration: none;
+    }
+
+    .floating-chat-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Mobile Responsive Breakpoint */
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-section {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 22px;
+      }
+
+      .shield-graphic {
+        display: none;
+      }
+
+      nav ul {
+        gap: 14px;
+      }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Your Brand home">
-      <span class="brand-mark">Y</span><span>YOUR BRAND</span>
-    </a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a class="active" href="index.html">Home</a>
-      <a href="#features">Features</a>
-      <a href="contact.html">Contact Us</a>
-      <a class="nav-cta" href="contact.html">Get in touch</a>
-    </nav>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" aria-label="TechShield">
+  <div class="brand-logo">
+    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 3L6 9V19C6 28.1 11.97 36.55 20 39C28.03 36.55 34 28.1 34 19V9L20 3Z" fill="#BA1C1C"/>
+      <path d="M20 5.5L8.5 10.4V19C8.5 26.8 13.4 34 20 36.3V5.5Z" fill="white" fill-opacity="0.1"/>
+      <path d="M14.5 20.5L18.2 24.2L26 16.4" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <span>McAfee Support</span>
+</a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="#setup">Setup</a></li>
+          <li><a href="#features">Guidance</a></li>
+          <li><a href="#support-form">Support</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> SIMPLE. SECURE. RELIABLE.</span>
-        <h1>A smarter way to <span>protect your digital world.</span></h1>
-        <p class="hero-lead">Introduce your product or service with a clear message that tells visitors what you do and why it matters.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="contact.html">Contact our team <span aria-hidden="true">→</span></a>
-          <a class="button button-secondary" href="#features">Explore features</a>
-        </div>
-        <div class="trust-note"><span class="trust-icon">✓</span> Helpful support · Clear information · Easy setup</div>
-      </div>
-      <div class="hero-contact-card">
-        <div class="hero-form-heading">
-          <span class="eyebrow">GET IN TOUCH</span>
-          <h2>Contact Us</h2>
-          <p>Tell us what you need. Our team will get back to you.</p>
-        </div>
-        <form id="contact-form" class="hero-contact-form">
-          <div class="form-row"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
-          <div class="form-row"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-          <div class="form-row"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></div>
-          <div class="form-row"><label for="message">Message *</label><textarea id="message" name="message" rows="3" placeholder="How can we help you?" required></textarea></div>
-          <input type="hidden" name="subject" value="Website enquiry">
-          <button class="button button-primary submit-button" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
-          <p class="form-status" id="form-status" role="status">This starter form opens your email app. Connect a form service for direct website submissions.</p>
+    <!-- Hero Section -->
+    <section class="hero-grid" id="support-form">
+      
+      <!-- Left Card: Lead Form -->
+      <div class="form-card">
+        <div class="form-badge" aria-hidden="true">✓</div>
+        <h2>Request Setup &amp; Install Help</h2>
+        <p class="form-subtitle">Submit your details to connect with our support team</p>
+
+        <form id="leadForm">
+          <!-- FormSubmit Hidden Configurations -->
+          <input type="hidden" name="_subject" value="New Setup Support Request - TechShield Desk" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="Full Name" placeholder="Enter your full name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="Email Address" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="Phone Number" placeholder="+1 (555) 000-0000" required />
+          </div>
+
+          <div class="form-group">
+  <label for="keycode">Keycode Detail</label>
+  <input type="text" id="keycode" name="keycode" class="form-control" placeholder="Keycode">
+</div>
+
+          <p class="privacy-note">
+            Your request is routed directly to our support inbox. Please do not include sensitive passwords or payment card details.
+          </p>
+
+          <button type="submit" class="btn-submit" id="submitBtn">Download Now</button>
         </form>
+
+        <!-- Post-Submit Confirmation with Direct Chat Option -->
+        <div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+          <strong>Error</strong>
+          <span>We could not confirm your submission. Please try again, chat with support. Your entries have been kept.</span><br />
+          <a href="[YOUR_CHAT_LINK]" target="_blank" rel="noopener noreferrer" class="chat-cta-inline" id="postSubmitChatLink">
+            Chat with Support Now
+          </a>
+        </div>
+
+        <!-- Default Bottom Chat Prompt -->
+        <div class="chat-prompt-box" id="defaultChatPrompt">
+          Prefer to chat? <a href="[YOUR_CHAT_LINK]" target="_blank" rel="noopener noreferrer" class="chat-link" id="inlineChatLink">Chat with support</a>
+        </div>
       </div>
+
+      <!-- Right Card: Value Proposition & Steps -->
+      <div class="info-card" id="setup">
+        <div class="hero-banner">
+          <div>
+            <div class="hero-kicker">DOWNLOAD &bull; INSTALL &bull; ACTIVATE</div>
+            <h1>Help getting protected.</h1>
+            <p>Step-by-step guidance for your software setup, from official download to smooth device activation.</p>
+          </div>
+          <div class="shield-graphic" aria-hidden="true">✓</div>
+        </div>
+
+        <div class="steps-box">
+          <h3>Your setup, step by step</h3>
+          <ul class="steps-list">
+            <li>Locate official publisher software download sources</li>
+            <li>Get guided assistance with clean installation</li>
+            <li>Understand license activation and device configuration steps</li>
+            <li>Ask real-time questions directly through live chat</li>
+          </ul>
+        </div>
+      </div>
+
     </section>
 
-    <section class="feature-section" id="features">
-      <div class="section-heading">
-        <span class="eyebrow">WHY CHOOSE US</span>
-        <h2>Everything starts with a better experience.</h2>
-        <p>Replace these sample features with the benefits your brand actually provides.</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card"><span class="feature-icon">◈</span><h3>Reliable protection</h3><p>Explain how your product, service or team helps customers with confidence.</p><a href="contact.html">Learn more <span>→</span></a></article>
-        <article class="feature-card"><span class="feature-icon">ϟ</span><h3>Fast and simple</h3><p>Highlight the practical benefit that makes your offer easy to use.</p><a href="contact.html">Learn more <span>→</span></a></article>
-        <article class="feature-card"><span class="feature-icon">◎</span><h3>Personal support</h3><p>Make it easy for visitors to ask questions and get help from your team.</p><a href="contact.html">Contact us <span>→</span></a></article>
-        <article class="feature-card"><span class="feature-icon">↗</span><h3>Easy to get started</h3><p>Give visitors a clear next step, without clutter or confusing navigation.</p><a href="contact.html">Get started <span>→</span></a></article>
-      </div>
-    </section>
+    <!-- 2x2 Feature Grid -->
+    <section class="features-section" id="features" aria-label="Support Services">
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">&#9671;</div>
+        <h3>Protection Guidance</h3>
+        <p>Clear help understanding your security software setup and configuration options.</p>
+      </article>
 
-    <section class="cta-strip">
-      <div><span class="eyebrow">HAVE A QUESTION?</span><h2>Let's talk about what you need.</h2><p>Our team is ready to hear from you.</p></div>
-      <a class="button button-light" href="contact.html">Contact us <span>→</span></a>
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">&#9889;</div>
+        <h3>Performance Help</h3>
+        <p>Ask questions about installation conflicts, updates, and system speed optimization.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">&#9744;</div>
+        <h3>Safer Downloads</h3>
+        <p>Verify and use official publisher download sources for clean, reliable setups.</p>
+      </article>
+
+      <article class="feature-card">
+        <div class="feature-icon" aria-hidden="true">&#8635;</div>
+        <h3>Setup Assistance</h3>
+        <p>Contact our support team anytime for personalized step-by-step guidance.</p>
+      </article>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <a class="brand footer-brand" href="index.html"><span class="brand-mark">Y</span><span>YOUR BRAND</span></a>
-    <p>© <span data-year></span> Your Brand. All rights reserved.</p>
-    <div><a href="contact.html">Contact</a><a href="#" data-privacy>Privacy</a><a href="#" data-terms>Terms</a></div>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 McAfee Support. Independent Technical &amp; Software Setup Assistance.</p>
   </footer>
 
- <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6ae1ae9af6f5483470c15702/1k60p43fe';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+  <!-- Floating Chat Button -->
+  <a href="[YOUR_CHAT_LINK]" target="_blank" rel="noopener noreferrer" class="floating-chat-btn" id="floatingChatBtn">
+    <span>💬</span>
+    <span>Live Chat</span>
+  </a>
+
+  <!-- AJAX FormSubmit Script -->
+  <script>
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBanner = document.getElementById("statusBanner");
+    const defaultChatPrompt = document.getElementById("defaultChatPrompt");
+
+    const FORMSUBMIT_ENDPOINT = "https://formsubmit.co/ajax/yugthakur37@gmail.com";
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting";
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch(FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Accept": "application/json"
+          },
+          body: formData
+        });
+
+        if (response.ok) {
+          form.reset();
+          defaultChatPrompt.style.display = "none";
+          statusBanner.classList.add("show");
+        } else {
+          alert("Submission failed. Please try again or click 'Chat with support' below.");
+        }
+      } catch (error) {
+        alert("Network error. Please use the 'Chat with support' link below.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request Assistance";
+      }
+    });
+  </script>
 </body>
 </html>
